@@ -1,0 +1,13 @@
+{
+  "name": "eternal-summer-economy",
+  "description": "The economic ledger, market prices and four replayable months from Eternal Summer.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "homepage": "https://eternal-summer-theta.vercel.app/",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node demo/cli.js"
+  }
+}

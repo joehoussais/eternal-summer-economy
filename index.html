@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One vote on the quay · Eternal Summer</title>
+  <meta name="description" content="Replay one month in Eternal Summer, a 3D village by the sea. Try a different vote, inspect all 30 days and cook a bowl of fish soup.">
+  <meta name="theme-color" content="#fcf9f0">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="./demo/sun.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./demo/paper.css">
+  <script type="module" src="./demo/page.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="./demo/sun.svg" alt="" width="34" height="34">Eternal Summer</a>
+    <nav><a href="https://github.com/joehoussais/eternal-summer-economy">Source<span class="wide"> code</span></a>
+      <a class="playGame" href="https://eternal-summer-theta.vercel.app/">Play<span class="wide"> the 3D game</span> ↗</a></nav>
+  </header>
+  <main>
+    <div id="status" role="status">Opening the village ledger…</div>
+    <noscript>Turn on JavaScript for the interactive replay, or <a href="./test/expected.csv">read the daily figures</a>.</noscript>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="heading">
+        <div class="intro">
+          <div class="kicker">The village economy &nbsp; / &nbsp; 30-day replay</div>
+          <h1 id="heading">One vote on the quay</h1>
+          <p>Six villagers, four versions of the same month. Change the vote for the first day and see what happens next.</p>
+          <div id="options" role="group" aria-label="Council vote compared with the usual routine">
+            <button type="button" value="works" aria-pressed="true">Work party</button>
+            <button type="button" value="table" aria-pressed="false">Long lunch</button>
+            <button type="button" value="market" aria-pressed="false">Market morning</button>
+          </div>
+          <p id="effect"></p>
+        </div>
+
+        <figure>
+          <div class="sea">
+            <canvas tabindex="0" id="harbour" width="900" height="635" aria-label="3D ledger illustration. Drag or use arrow keys to turn, and Home to reset."></canvas>
+            <span class="date" id="date"></span>
+            <div class="spin">
+              <button id="left" title="Turn left" aria-label="Turn left">↶</button>
+              <button id="right" title="Turn right" aria-label="Turn right">↷</button>
+            </div>
+          </div>
+          <figcaption>
+            <span><i class="fruit"></i><b id="harvest"></b> crops</span>
+            <span><i class="fish"></i><b id="catch"></b> fish</span>
+            <button class="link" id="build"></button>
+          </figcaption>
+        </figure>
+
+        <div class="plot">
+          <div class="chartHead">
+            <label for="metric">Change in
+              <select id="metric">
+                <option value="gdp">real GDP</option>
+                <option value="wages">wages</option>
+                <option value="trade">sales</option>
+                <option value="basket">basket cost</option>
+                <option value="cash">coin supply</option>
+              </select>
+            </label>
+            <strong id="gap"></strong>
+          </div>
+          <p class="note" id="versus"></p>
+          <div id="graph">
+            <svg viewBox="0 0 480 110" role="img" aria-labelledby="chartAlt" preserveAspectRatio="none">
+              <title id="chartAlt"></title>
+              <defs>
+                <clipPath id="upper"><rect width="480" height="110" id="upArea"/></clipPath>
+                <clipPath id="lower"><rect width="480" height="110" id="downArea"/></clipPath>
+              </defs>
+              <path id="zero" stroke="#928a75" stroke-dasharray="4 4"/>
+              <g clip-path="url(#upper)" class="up"><path class="area"/><path class="line"/></g>
+              <g clip-path="url(#lower)" class="down"><path class="area"/><path class="line"/></g>
+              <path id="rule" stroke="#203f42"/>
+              <circle id="cursor" r="5.3" stroke="#fffdf5" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="scrub">
+            <button id="play" aria-label="Play month">▶</button>
+            <input id="day" type="range" min="1" max="30" value="30" aria-label="Day of the replay">
+            <output id="position" for="day"></output>
+          </div>
+          <div id="stops" aria-label="Jump to a day"></div>
+        </div>
+      </section>
+
+      <section class="accounts" aria-labelledby="headline">
+        <div class="chapter"><h2 id="headline"></h2><span id="asof" class="kicker"></span></div>
+        <div class="results" id="results"></div>
+        <p id="conclusion"></p>
+        <details id="shop">
+          <summary>Buy up a shelf <span>Can you sell it all back at a profit?</span></summary>
+          <div class="columns shelf">
+            <div>
+              <h3>Try to corner the market</h3>
+              <p id="marketWhen"></p>
+              <div class="inputRow"><label>Good<select id="good"></select></label>
+              <label>Units<output id="quantity" for="take"></output></label></div>
+              <input id="take" type="range" min="1" value="10" aria-label="Units to buy and sell back">
+              <p class="note">A separate quote at the close of the selected day. You start at level one with no bonuses or prior deliveries. The replay stays unchanged.</p>
+            </div>
+            <div>
+              <div id="spread" aria-hidden="true"></div>
+              <div class="legend"><span>■ You pay</span><span>■ Quay offers</span></div>
+              <div id="bill" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+        <details id="books">
+          <summary>Check the accounts <span>GDP by sector, prices and cash</span></summary>
+          <div class="columns">
+            <div><h3>Where the difference came from</h3>
+              <table id="sectors"></table>
+              <p class="note" id="identity"></p>
+            </div>
+            <div><h3>The same shopping basket</h3>
+              <table id="prices"></table>
+              <p class="note" id="priceNote"></p>
+            </div>
+          </div>
+          <p class="cashLine" id="cashLine"></p>
+        </details>
+
+        <details id="journal">
+          <summary id="journalSummary">Inspect today’s production</summary>
+          <p id="dayNote"></p>
+          <div class="scroll"><table id="entries"></table></div>
+          <p class="note" id="dayCash"></p>
+          <a id="raw" class="link">Open this month’s economic inputs</a>
+        </details>
+      </section>
+
+      <section class="kitchen" id="kitchen" aria-labelledby="cook">
+        <div>
+          <div class="kicker">Try a transaction &nbsp; / &nbsp; separate experiment</div>
+          <h2 id="cook">Does selling a bowl twice make the village richer?</h2>
+          <p>Choose a recipe. Sell the finished goods twice at the same price. Move the slider to see what changes.</p>
+          <div class="inputRow">
+            <label>Recipe<select id="recipe"></select></label>
+            <label>Units<select id="batch"></select></label>
+          </div>
+          <label for="resale" class="priceRow">Price per sale <output id="each" for="resale"></output></label>
+          <input type="range" id="resale" min="1" max="150" value="60">
+        </div>
+        <div class="ticket">
+          <div class="kicker" id="receipt"></div>
+          <div id="inputs"></div>
+          <div class="total" id="newValue"></div>
+          <div id="sale"></div>
+          <p class="note" id="explain"></p>
+        </div>
+      </section>
+      <section class="about">
+        <h2>Try it in the village</h2>
+        <p><a class="link" href="https://eternal-summer-theta.vercel.app/">Open Eternal Summer ↗</a> and choose <strong>Just visit</strong> on your first visit, or <strong>Play</strong> to resume. Press <strong>G</strong> or open <strong>Menu → Village stats &amp; votes → Try 30 days</strong>. Each village starts from its own stocks, jobs and friendships. Your results will vary.</p>
+        <p>This miniature illustrates the accounts. Each red crate counts one unit harvested today and each blue crate one fish. The long table appears on the day the villagers finish it.</p>
+        <p>All four runs start from one test village. The game supplied the decisions and closing stocks. Your browser recalculates production, prices, sales, wages and cash from those records. The public code covers the economy. The full 3D game and the villagers’ decision rules stay private.</p>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <span>Eternal Summer · Village accounts</span>
+    <a href="https://github.com/joehoussais/eternal-summer-economy">Read the source ↗</a>
+  </footer>
+</body>
+</html>

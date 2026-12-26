@@ -1,0 +1,12 @@
+.DS_Store
+.env*
+*.local
+*.log
+node_modules/
+coverage/
+*.sqlite*
+*.pem
+.vercel/
+.cache/
+private/
+saves/
