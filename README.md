@@ -19,11 +19,17 @@ We ran the same six-person village four times on December 26, 2026. Only the fir
 
 The figures cover 30 days in one test village. A different village can get a different result.
 
+## What if the bridge closes?
+
+[Compare the crossings](https://joehoussais.github.io/eternal-summer-economy/bridge.html) for a hotel under construction on the quay. Close the bridge for three days or two weeks, then try the longer closure with an emergency ferry. Compare each day with the open bridge and check when the first guests arrive.
+
+The [daily figures](traces/bridge.json) cover four versions of one fictional project. The reader displays recorded totals. It contains no simulation rules. Room receipts count coins paid by guests before costs.
+
 ## What you can run
 
 This is the open-source **economics module** of Eternal Summer. It includes the pricing rules, production accounts, 56 goods, 23 recipes and an interactive replay. The full game, its art, multiplayer server and the code that decides what villagers do remain private.
 
-The [four input files](traces/) hold one row per day. Each row lists production batches, sales, wages, cash settlements, cargo values and the closing stocks of seven goods. Day one in the replay is day two in the game. The game generated the decisions in a test village, without player saves. The public code calculates their consequences. Edit an order or a recipe to try a different assumption. Later decisions stay fixed in a replay.
+The [four vote files](traces/) hold one row per day. Each row lists production batches, sales, wages, cash settlements, cargo values and the closing stocks of seven goods. Day one in the replay is day two in the game. The game generated the decisions in a test village, without player saves. The public code calculates their consequences. Edit an order or a recipe to try a different assumption. Later decisions stay fixed in a replay.
 
 Use Node.js 22 or later. No package install, build, account or API key is needed.
 

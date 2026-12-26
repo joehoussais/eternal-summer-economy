@@ -1,0 +1,98 @@
+.narrow{display:none}
+#map{display:block;width:100%;height:auto;border-radius:18px;background:#4ea4ae}
+#map text{text-anchor:middle;font-weight:650;font-size:20px;fill:var(--white)}
+#map .place text{font:italic 600 21px var(--serif);fill:var(--ink);paint-order:stroke;stroke:#ffedbd;stroke-width:6px;stroke-linejoin:round}
+#map .sign{pointer-events:none}
+#crossing{color:var(--muted);font-size:14px;min-height:1.55em}
+#crossing::before{content:'';display:inline-block;width:11px;height:11px;background:#f2d9c5;border:1px solid #d5ab8d;border-radius:2px;vertical-align:-1px;margin-right:6px}
+#options button:last-child{flex:1.55}
+.figures{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:18px}
+.figures button{text-align:left;padding-left:17%;border-left:1px solid var(--rule)}
+.figures button:first-child{padding-left:0;border-left:none}
+.figures span{font-weight:600;font-size:14px}
+.figures b{display:block;font:normal clamp(31px,3vw,40px)/1.14 var(--serif);letter-spacing:-.04em;color:var(--ink)}
+.figures button:hover span,.figures button[aria-pressed=true] span,
+#details button:hover,#details button[aria-pressed=true]{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+#position{width:auto;font-size:15px}
+#measure{max-width:70%;font-size:19px;font-family:inherit;font-weight:650}
+#unit{margin:3px 0 10px}
+.comparison,.comparison>span{display:flex;align-items:center;gap:6px}
+.comparison{flex-wrap:wrap;justify-content:space-between;font-size:14px}
+.comparison b{font-size:17px}
+.comparison i{width:24px;border-top:3px solid var(--green)}
+.comparison>span+span i{border-top:3px dashed #7b654a}
+#graph{margin:5px 0 8px}
+#graph #trial{stroke:var(--green)}
+#graph #open{stroke:#7b654a}
+#stops{margin-top:5px}
+#stops button{min-height:32px}
+#stops button[aria-current=false]:not(:hover){color:var(--green);text-decoration-color:#b9c9bb}
+.accounts .note{margin-top:10px}
+#difference{margin-top:14px;font-size:17px;color:#375957}
+#milestones{color:#375957}
+#months{margin-block:18px;font-size:16px}
+#months th,#months td{padding:10px 12px}
+#months .selected{background:#e5efdf;color:#124c43}
+#months .selected td{font-weight:650}
+#details{margin-top:24px}
+#details caption{text-align:left;font:normal 25px/1.2 var(--serif);letter-spacing:-.03em;padding-bottom:12px}
+#details thead th,#months thead th{color:var(--muted);font-weight:600}
+#details thead th{width:26%}
+#details thead th:first-child{width:48%}
+#details tbody th{font-size:14px;font-weight:550;padding-block:0}
+#details button{min-height:39px;text-align:left;width:100%;padding-block:5px}
+#details td:last-child{font-weight:600}
+#details .changed{color:var(--green);background:#edf1e4}
+#details :is(th,td):last-child{padding-right:10px}
+@media(min-width:831px) and (max-width:1020px){
+  #measure{font-size:17px}
+  .comparison{font-size:13px}
+  .comparison b{font-size:15px}
+  #crossing{min-height:3em}
+}
+@media(max-width:830px){
+  #crossing{margin-bottom:13px}
+  .lead{padding-bottom:22px}
+  #months th,#months td{padding:9px 5px}
+  #months th:first-child,#months td:first-child{padding-left:6px}
+  #months{font-size:14px}
+  .figures{margin-top:10px}
+  .figures b{font-size:30px}
+  #details button{min-height:44px}
+  #difference{font-size:16px}
+}
+@media(max-width:520px){
+  .narrow{display:inline}
+  h1{font-size:min(8.7vw,39px)}
+  #map{border-radius:11px}
+  #options button{font-size:clamp(12px,3.55vw,14px)}
+  #crossing{font-size:13px;min-height:2.96em;margin-bottom:6px}
+  .comparison{font-size:13px}
+  .comparison b{font-size:15px}
+  .comparison i{width:17px}
+  #measure{font-size:17px}
+  #unit{font-size:13px}
+  #position{font-size:14px}
+  #stops button{font-size:12px}
+  .figures button{padding-left:14%}
+  .figures span{font-size:13px}
+  .figures b{font-size:25px}
+  #months th,#months td{padding:8px 4px;line-height:1.35}
+  #months th{font-size:12px}
+  #months th:first-child{width:26%}
+  #months td{font-size:13px}
+  #details thead th{font-size:12px}
+  #details thead th:first-child{width:42%}
+  #details tbody th{font-size:13px}
+  #details :is(th,td):last-child{padding-right:5px}
+  #details caption{font-size:23px}
+}
+@media(max-width:370px){
+  .brand{font-size:19px}
+  #stops{display:grid;grid-template-columns:1fr 1fr}
+  #stops button{font-size:13px}
+  .comparison i{width:12px}
+  .comparison,.comparison>span{gap:4px;font-size:12px}
+  #position{font-size:13px}
+  #measure{font-size:16px}
+}

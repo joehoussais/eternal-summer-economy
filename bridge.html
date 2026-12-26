@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What if the bridge closes? · Eternal Summer</title>
+  <meta name="description" content="Follow a fictional hotel project for 30 days. Compare a short closure, two weeks without the bridge and an emergency ferry.">
+  <meta name="theme-color" content="#fcf9f0">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="./demo/sun.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./demo/paper.css">
+  <link rel="stylesheet" href="./demo/bridge.css">
+  <script type="module" src="./demo/bridge.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="./demo/sun.svg" alt="" width="34" height="34">Eternal Summer</a>
+    <nav><a href="./">← <span class="wide">One vote on the quay</span><span class="narrow">Vote replay</span></a></nav>
+  </header>
+  <main>
+    <div id="status" role="status">Opening the bridge records…</div>
+    <noscript>Turn on JavaScript to compare the crossings or <a class="link" href="./traces/bridge.json">read the daily totals</a>.</noscript>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="heading">
+        <div class="intro">
+          <div class="kicker">The village economy &nbsp; / &nbsp; 30-day experiment</div>
+          <h1 id="heading">What if the bridge closes?</h1>
+          <p>Across the water, a hotel is going up. It needs timber and workers. On day five the bridge closes. Can a ferry save opening night?</p>
+          <div id="options" role="group" aria-label="Bridge closure">
+            <button type="button" value="short" aria-pressed="false">3 days</button>
+            <button type="button" value="long" aria-pressed="true">14 days</button>
+            <button type="button" value="ferry" aria-pressed="false">14 days + ferry</button>
+          </div>
+          <p id="crossing"></p>
+        </div>
+        <figure>
+          <svg id="map" viewBox="0 0 640 410" role="img" aria-labelledby="mapTitle" xmlns="http://www.w3.org/2000/svg">
+            <title id="mapTitle">The timber yard and the hotel on opposite banks</title>
+            <defs>
+              <linearGradient id="tide" x1="0" x2=".28" y1="0" y2="1">
+                <stop stop-color="#57b9bf"/><stop offset="1" stop-color="#218c9e"/>
+              </linearGradient>
+              <pattern id="ripples" width="89" height="64" patternUnits="userSpaceOnUse">
+                <path d="M3 9h15m4 0h3m8 27h19m4 0h5M66 54h9M1 43h8" stroke="#f8ffe9" stroke-opacity=".39" stroke-width="2.4" stroke-linecap="round"/>
+              </pattern>
+              <pattern id="roof" width="7" height="6" patternUnits="userSpaceOnUse">
+                <rect width="7" height="6" fill="#dc6a40"/><path d="M0 0h7M1 0v6" stroke="#a64932" opacity=".56"/>
+              </pattern>
+              <g id="tree">
+                <ellipse cx="4" cy="0" rx="14" ry="5" fill="#455b3b" opacity=".24"/>
+                <rect x="-2.5" y="-19" width="5" height="19" fill="#79502d"/>
+                <path d="M0-57C-9-53-20-4 0-5S10-52 0-57" fill="#256450"/>
+                <path d="M0-57C-8-52-16-9-2-9L2-48Z" fill="#598850"/>
+              </g>
+              <g id="cottage">
+                <path d="M0 0h48l12 9H13Z" fill="#716339" opacity=".24"/>
+                <rect y="-27" width="46" height="28" fill="#fff1cd"/>
+                <path d="M-5-23 4-42h39l9 19Z" fill="url(#roof)"/>
+                <path d="M5-42h37" stroke="#ffac69" stroke-width="4" stroke-linecap="round"/>
+                <path d="M9 0v-15h10V0M28-8v-8h10v8" fill="#266257"/>
+              </g>
+              <g id="lumber">
+                <rect width="58" height="10" rx="3" fill="#a8673e"/>
+                <path d="M2 3h54" stroke="#e0a461" stroke-width="4"/><circle cx="55" cy="5" r="4.3" fill="#f3c07d"/>
+              </g>
+              <g id="pier">
+                <path d="M0 6h64" stroke="#164f59" stroke-width="24" opacity=".4"/>
+                <rect width="68" height="20" y="-10" fill="#b46e3b"/>
+                <path d="M2 0h63" stroke="#e7ad67" stroke-width="19" stroke-dasharray="6 1.5"/>
+                <path d="M11 7V-14m48 21V-14" stroke="#754122" stroke-width="5"/>
+              </g>
+              <g id="barrier">
+                <path d="M0-19v40" stroke="#743929" stroke-width="13"/>
+                <path d="M0-22v40" stroke="#fffbe7" stroke-width="11"/>
+                <path d="M-6-21 6-16M-6-10 6-5M-6 1 6 6M-6 12 6 17" stroke="#ce4924" stroke-width="5"/>
+              </g>
+              <g id="skiff">
+                <path d="M-21 0Q-16 13 12 10l10-10Z" fill="#1c6170" opacity=".55"/>
+                <path d="M-23-4q7 17 40 7l7-7Z" fill="#fff8d5"/>
+                <path d="M0-5v-36" stroke="#704730" stroke-width="2"/>
+                <path d="M-2-39v31h-18Z" fill="#fff8dc"/><path d="M3-34v26h12Z" fill="#f48c50"/>
+              </g>
+            </defs>
+            <rect width="640" height="410" fill="url(#tide)"/>
+            <rect width="640" height="410" fill="url(#ripples)"/>
+            <path d="M0 0h224l-9 68-35 47 19 79-32 48v82l26 22 17 64H0ZM640 0H427l16 51 24 11v65l-16 25v98l25 9v58l-47 38-15 55h226Z"
+              fill="#f8de97" stroke="#a0e1ce" stroke-width="17" stroke-linejoin="round"/>
+            <path d="M0 0h213l-11 60-36 56 19 82-34 40v94l28 22 16 56H0ZM640 0H449l7 42 27 13v73l-16 30v79l24 17v76l-48 38-9 42h206Z" fill="#b2c57d"/>
+            <path d="M0 178h163M76 185v150l48 75M485 178h160M540 179v108l-40 56" stroke="#efd39a" stroke-width="29" fill="none"/>
+            <path d="M0 178h640" stroke="#ffedbd" stroke-width="42"/>
+            <g transform="translate(0 177)">
+              <path d="M161 13h322" stroke="#23636c" stroke-opacity=".55" stroke-width="52"/>
+              <path d="M181 0h278" stroke="#695b44" stroke-width="59" stroke-dasharray="15 51"/>
+              <path d="M163 0h317" stroke="#b48b60" stroke-width="50"/>
+              <path d="M163-3h317" stroke="#ffecbd" stroke-width="47"/>
+              <path d="M163-3h317" stroke="#778780" stroke-width="34"/>
+              <path d="M163-3h317" stroke="#ffeeca" stroke-width="2" stroke-dasharray="11 7"/>
+              <g id="barricades"><use href="#barrier" x="195" y="-3"/><use href="#barrier" x="446" y="-3"/></g>
+              <g id="lorry" transform="translate(73 -7)">
+                <circle cx="13" cy="13" r="7" fill="#224346"/><circle cx="53" cy="13" r="7" fill="#224346"/>
+                <rect width="68" height="10" y="2" rx="2" fill="#284c4e"/>
+                <path d="M45 4v-23h15l8 13V4Z" fill="#d95e32"/><path d="M50-15h8l6 10H50Z" fill="#d7f0db"/>
+                <use href="#lumber" transform="translate(0 -5) scale(.74)"/><use href="#lumber" transform="translate(0 -12) scale(.74)"/>
+              </g>
+            </g>
+            <use href="#tree" x="17" y="73"/><use href="#tree" x="36" y="102"/><use href="#tree" x="185" y="80"/>
+            <use href="#cottage" transform="translate(47 108) scale(1.7 1.2)"/>
+            <use href="#lumber" x="96" y="117"/><use href="#lumber" x="101" y="107"/><use href="#lumber" x="91" y="97"/>
+            <use href="#tree" x="157" y="100"/><use href="#tree" x="23" y="136"/>
+            <use href="#tree" x="623" y="76"/><use href="#tree" x="480" y="113"/>
+            <g transform="translate(496 121)">
+              <rect x="-5" width="110" height="8" fill="#a88e5a"/>
+              <path d="M0 0v-70m50 70v-70m50 70v-70M0-65h100M0-33h100" fill="none" stroke="#866340" stroke-width="4"/>
+              <clipPath id="progress"><rect id="facade" x="-4" width="108" height="0"/></clipPath>
+              <g clip-path="url(#progress)">
+                <rect x="-3" y="-69" width="106" height="70" fill="#fff0c8"/>
+                <path d="M8-19h85M8-47h85" stroke="#246658" stroke-width="16" stroke-dasharray="12 12"/>
+                <path d="M-3-33h106" stroke="#e4ab63" stroke-width="4"/>
+                <path d="M42 0v-15a9 9 0 0 1 18 0V0" fill="#b15935"/>
+              </g>
+              <g id="finished"><path d="M-11-67 3-85h94l14 18Z" fill="url(#roof)"/><path d="M3-85h94" stroke="#f99c5a" stroke-width="5"/></g>
+              <g id="crane">
+                <path d="M114 2v-105M23-99h110" stroke="#d88c27" stroke-width="7" fill="none"/>
+                <path d="M23-99 114-117l19 18M36-99v27" stroke="#714b36" stroke-width="2" fill="none"/>
+                <rect x="22" y="-75" width="28" height="8" fill="#ac603c"/>
+              </g>
+            </g>
+            <use href="#tree" x="469" y="44"/><use href="#tree" x="619" y="131"/>
+            <use href="#pier" x="153" y="280"/><use href="#pier" transform="translate(496 280) scale(-1 1)"/>
+            <use href="#tree" x="126" y="268"/><use href="#tree" x="99" y="286"/>
+            <use href="#cottage" transform="translate(6 267) scale(1.17)"/><use href="#cottage" x="14" y="343"/>
+            <use href="#cottage" transform="translate(98 366) scale(1.12)"/>
+            <use href="#tree" x="32" y="396"/><use href="#tree" x="161" y="385"/>
+            <use href="#cottage" x="568" y="256"/><use href="#cottage" x="574" y="370"/>
+            <use href="#tree" x="590" y="310"/><use href="#tree" x="505" y="270"/><use href="#tree" x="610" y="314"/>
+            <use href="#cottage" transform="translate(457 392) scale(1.35)"/>
+            <use href="#skiff" transform="translate(277 112) rotate(-8)"/><use href="#skiff" transform="translate(393 378) scale(.84)"/>
+            <g id="ferry">
+              <path d="M221 280h206" stroke="#ffedab" stroke-width="4" stroke-dasharray="9 7"/>
+              <g transform="translate(318 290)">
+                <path d="M-49-2H53l-15 16h-77Z" fill="#af4228"/>
+                <path d="M-46 0h94" stroke="#fff4cc" stroke-width="5"/>
+                <rect x="-32" y="-24" width="64" height="21" rx="3" fill="#fdf9e4"/>
+                <rect x="4" y="-38" width="24" height="18" rx="3" fill="#fff4cc"/>
+                <path d="M-25-14h54M8-31h20" stroke="#21636a" stroke-width="8" stroke-dasharray="7 5"/>
+                <path d="M-50 13h90m-108 6h64" stroke="#e0f6e2" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </g>
+            <g class="place">
+              <text x="105" y="29">Timber yard</text><text x="554" y="152">Quay hotel</text>
+            </g>
+            <g class="sign">
+              <rect id="signboard" x="237" y="212" width="166" height="37" rx="18"/>
+              <text id="route" x="320" y="237">Bridge closed</text>
+            </g>
+          </svg>
+          <figcaption class="figures" aria-label="On the selected day">
+            <button data-key="deliveries"><span>Timber in</span><b id="timber"></b></button>
+            <button data-key="crew"><span>Paid crew</span><b id="crew"></b></button>
+            <button data-key="built"><span>Hotel built</span><b id="hotel"></b></button>
+          </figcaption>
+        </figure>
+
+        <div class="plot">
+          <div class="chartHead">
+            <select id="measure" aria-label="Compare a daily figure"></select>
+            <output id="position" for="day"></output>
+          </div>
+          <p id="unit" class="note"></p>
+          <div class="comparison">
+            <span><i></i><span id="scenario"></span> <b id="observed"></b></span>
+            <span><i></i>Bridge open <b id="baseline"></b></span>
+          </div>
+          <div id="graph">
+            <svg viewBox="0 0 480 110" role="img" aria-labelledby="chartAlt" preserveAspectRatio="none">
+              <title id="chartAlt"></title>
+              <rect id="closure" y="0" height="110" fill="#f2d9c5" opacity=".72"/>
+              <path d="M7 6H473M7 55H473M7 104H473" stroke="#ccd1c2" stroke-dasharray="3 4"/>
+              <path class="line" id="trial" stroke="var(--green)"/>
+              <path class="line" id="open" stroke="#7b654a" stroke-dasharray="5 6"/>
+              <path id="rule" stroke="#143c3c"/>
+              <circle id="reference" r="4" fill="#7b654a" stroke="#fffdf5" stroke-width="2"/>
+              <circle id="cursor" r="5.3" fill="#00695e" stroke="#fffdf5" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="scrub">
+            <button id="play" aria-label="Play month">▶</button>
+            <input id="day" type="range" min="1" max="30" value="18" aria-label="Day of the month">
+          </div>
+          <div id="stops" role="group" aria-label="Jump to a day">
+            <button value="4">Day 4 · Before</button><button value="5">Day 5 · Closes</button>
+            <button id="reopen" value="19">Day 19 · Reopens</button><button value="30">Day 30</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="accounts" aria-labelledby="opening">
+        <div class="chapter"><h2 id="opening">Opening night</h2><span class="kicker">All four months &nbsp; / &nbsp; Day 30</span></div>
+        <p id="difference"></p>
+        <table id="months">
+          <thead><tr><th scope="col">Closure</th><th scope="col">Hotel finished</th><th scope="col">First guests</th><th scope="col">Room receipts</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="milestones"></p>
+        <p class="note">Room receipts cover all 30 days. They tell us how much guests paid, without deducting construction, financing or ferry costs.</p>
+      </section>
+
+      <section class="accounts" aria-labelledby="daily">
+        <div class="chapter"><h2 id="daily">A day on the quay</h2><span id="asof" class="kicker"></span></div>
+        <p class="note">Pick a row to plot it above. Prices, pay, balances and receipts are in coins.</p>
+        <div class="columns" id="details"></div>
+      </section>
+      <section class="about">
+        <h2>About the crossing</h2>
+        <p>This fictional village starts with timber in storage. Households take what they need first. The crew can keep building until the stock runs out. The ferry has fewer places for workers and timber than the bridge. Shading on the chart marks the closure. The dashed line follows the same month with the bridge open throughout.</p>
+        <p>Each row contains daily totals for the whole project. Choose a crossing to see one of four recorded versions of the month. The hotel pays its existing loan from room receipts. Day 16 is the deadline. A missed deadline counts once, even if the balance is later repaid. The rate on the chart is what a new borrower would pay.</p>
+        <p><a class="link" href="./traces/bridge.json">Read all four sets of daily figures</a></p>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <span>Eternal Summer · Village accounts</span>
+    <a href="./">← One vote on the quay</a>
+  </footer>
+</body>
+</html>
